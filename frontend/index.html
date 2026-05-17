@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portfolio — Alex Mercer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Fraunces:ital,wght@0,300;0,400;1,300;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Noise overlay -->
+  <div class="noise"></div>
+
+  <!-- Navigation -->
+  <nav class="nav" id="nav">
+    <div class="nav__logo">AM<span class="dot">.</span></div>
+    <ul class="nav__links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav__cta" onclick="scrollToSection('contact')">Hire Me</button>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero__bg-text">PORTFOLIO</div>
+    <div class="hero__content">
+      <p class="hero__eyebrow"><span class="dot-indicator"></span> Available for work</p>
+      <h1 class="hero__title">
+        <span class="line">Alex</span>
+        <span class="line italic">Mercer</span>
+      </h1>
+      <p class="hero__subtitle">Full-Stack Developer<br>& UI/UX Enthusiast</p>
+      <div class="hero__actions">
+        <button class="btn btn--primary" onclick="scrollToSection('projects')">View Projects</button>
+        <a href="#" class="btn btn--ghost" id="download-cv">Download CV ↗</a>
+      </div>
+    </div>
+    <div class="hero__scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+    <div class="hero__stats">
+      <div class="stat"><span class="stat__num">3+</span><span class="stat__label">Years Exp.</span></div>
+      <div class="stat"><span class="stat__num" id="project-count">—</span><span class="stat__label">Projects</span></div>
+      <div class="stat"><span class="stat__num">12+</span><span class="stat__label">Clients</span></div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about section" id="about">
+    <div class="container">
+      <div class="section-label">01 — About</div>
+      <div class="about__grid">
+        <div class="about__image-wrap">
+          <div class="about__image-placeholder">
+            <div class="avatar-initials">AM</div>
+          </div>
+          <div class="about__tag">Based in San Francisco</div>
+        </div>
+        <div class="about__text">
+          <h2 class="about__heading">I craft digital experiences that <em>matter.</em></h2>
+          <p>I'm a full-stack developer who loves bridging the gap between design and engineering. My work lives at the intersection of clean code and thoughtful UX — building products people genuinely enjoy using.</p>
+          <p>When I'm not writing code, I'm probably experimenting with generative art, reading design philosophy, or hiking somewhere without WiFi.</p>
+          <div class="about__highlights">
+            <div class="highlight"><span class="highlight__icon">⚡</span> Fast &amp; Performant</div>
+            <div class="highlight"><span class="highlight__icon">♿</span> Accessible First</div>
+            <div class="highlight"><span class="highlight__icon">🔒</span> Secure by Design</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section class="skills section" id="skills">
+    <div class="container">
+      <div class="section-label">02 — Skills</div>
+      <h2 class="section-title">What I Work With</h2>
+      <div class="skills__grid" id="skills-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="projects section" id="projects">
+    <div class="container">
+      <div class="section-label">03 — Projects</div>
+      <h2 class="section-title">Selected Work</h2>
+      <div class="projects__filter">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="mobile">Mobile</button>
+        <button class="filter-btn" data-filter="api">API</button>
+      </div>
+      <div class="projects__grid" id="projects-grid">
+        <div class="loading-state">
+          <div class="spinner"></div>
+          <p>Loading projects…</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact section" id="contact">
+    <div class="container">
+      <div class="section-label">04 — Contact</div>
+      <div class="contact__grid">
+        <div class="contact__left">
+          <h2 class="contact__heading">Let's build something<br><em>remarkable.</em></h2>
+          <div class="contact__links">
+            <a href="mailto:alex@example.com" class="contact__link">alex@example.com ↗</a>
+            <a href="https://github.com" target="_blank" class="contact__link">GitHub ↗</a>
+            <a href="https://linkedin.com" target="_blank" class="contact__link">LinkedIn ↗</a>
+          </div>
+        </div>
+        <form class="contact__form" id="contact-form">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project…" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full" id="submit-btn">
+            Send Message
+          </button>
+          <div class="form-status" id="form-status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__inner">
+        <span class="footer__logo">AM<span class="dot">.</span></span>
+        <span class="footer__copy">© 2024 Alex Mercer. Built with ❤️ &amp; Node.js</span>
+        <span class="footer__back-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Project Modal -->
+  <div class="modal" id="project-modal">
+    <div class="modal__backdrop" onclick="closeModal()"></div>
+    <div class="modal__card">
+      <button class="modal__close" onclick="closeModal()">✕</button>
+      <div class="modal__content" id="modal-content"></div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
